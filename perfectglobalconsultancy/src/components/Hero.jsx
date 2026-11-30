@@ -227,7 +227,7 @@ export default function Hero() {
       </section>
 
       {/* Services Strip */}
-      <section
+      {/* <section
         id="services"
         className="relative z-10 border-t border-gray-100 bg-white/80"
       >
@@ -253,7 +253,7 @@ export default function Hero() {
             <span>Legal Compliance</span>
           </div>
         </div>
-      </section>
+      </section> */}
 
     </main>
   );
