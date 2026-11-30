@@ -144,21 +144,7 @@ export default function WhyChooseUs() {
 
         </div>
 
-        {/* Closing statement */}
-        <footer className="mt-16 flex flex-col justify-between gap-6 border-t border-[#192B23]/15 pt-8 sm:flex-row sm:items-center">
-          <p className="max-w-xl text-xl font-medium leading-relaxed text-[#192B23] sm:text-2xl">
-            Good business decisions begin with the right support.
-          </p>
-
-          <a
-            href="/contact-us"
-            className="inline-flex items-center gap-3 self-start rounded-full bg-[#269B50] px-7 py-4 text-sm font-semibold text-white transition-all hover:bg-[#192B23] sm:self-auto"
-          >
-            Let's Get Started
-            <ArrowUpRight size={18} />
-          </a>
-        </footer>
-
+        
       </div>
     </section>
   );
