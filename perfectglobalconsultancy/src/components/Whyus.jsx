@@ -42,11 +42,11 @@ export default function WhyChooseUs() {
   return (
     <section className="bg-white py-24 lg:py-32">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-14">
-
         <header className="mb-14">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#269B50]">
             The Perfect Advantage / Why Choose Us
           </p>
+
           <h2 className="max-w-5xl text-5xl font-semibold leading-[1.08] tracking-[-0.055em] text-[#192B23] sm:text-6xl lg:text-7xl">
             The right people.
             <br />
@@ -55,9 +55,15 @@ export default function WhyChooseUs() {
         </header>
 
         <div className="grid gap-5 lg:grid-cols-12">
-
           {/* Image panel */}
           <div className="group relative min-h-[420px] overflow-hidden rounded-[8px] bg-[#192B23] lg:col-span-7">
+            <img
+              src="https://images.unsplash.com/photo-1709715357520-5e1047a2b691?auto=format&fit=crop&w=1400&q=85"
+              alt="Business professionals collaborating in a modern office"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+
             <div className="absolute inset-0 bg-gradient-to-t from-[#14271D]/95 via-transparent to-black/10" />
 
             <div className="absolute left-8 top-8">
@@ -70,6 +76,7 @@ export default function WhyChooseUs() {
               <p className="mb-4 text-sm text-white/70">
                 More than paperwork. More than services.
               </p>
+
               <h3 className="max-w-xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
                 We make the business journey easier to navigate.
               </h3>
@@ -117,6 +124,7 @@ export default function WhyChooseUs() {
                   <span className="text-sm font-semibold text-[#269B50]">
                     {reason.number}
                   </span>
+
                   <Icon
                     size={23}
                     strokeWidth={1.5}
@@ -134,10 +142,7 @@ export default function WhyChooseUs() {
               </article>
             );
           })}
-
         </div>
-
-        
       </div>
     </section>
   );
