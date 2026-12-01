@@ -45,14 +45,17 @@ export default function Testimonials() {
   const [paused, setPaused] = useState(false);
 
   const next = () => setActive((v) => (v + 1) % testimonials.length);
+
   const previous = () =>
     setActive((v) => (v - 1 + testimonials.length) % testimonials.length);
 
   useEffect(() => {
     if (paused) return;
+
     const timer = setInterval(() => {
       setActive((v) => (v + 1) % testimonials.length);
     }, 4500);
+
     return () => clearInterval(timer);
   }, [paused]);
 
@@ -61,17 +64,15 @@ export default function Testimonials() {
       aria-label="Client testimonials"
       className="overflow-hidden bg-[#F6FAF7] py-16 lg:py-20"
     >
-
       <div className="mx-auto max-w-6xl px-5">
-
         <header className="mb-9 text-center">
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#269B50]">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#258BC7]">
             Client Testimonials
           </p>
 
           <h2 className="text-3xl font-bold tracking-tight text-[#192B23] sm:text-5xl">
             Don't Just Take{" "}
-            <span className="font-serif font-normal italic text-[#269B50]">
+            <span className="font-serif font-normal italic text-[#258BC7]">
               Our Word.
             </span>
           </h2>
@@ -82,7 +83,6 @@ export default function Testimonials() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-
           {testimonials.map((item, index) => {
             const offset =
               (index - active + testimonials.length + 2) %
@@ -118,10 +118,9 @@ export default function Testimonials() {
                   filter: distance === 2 ? "blur(1px)" : "none",
                 }}
               >
-
                 <div>
                   <div className="mb-5 flex items-center justify-between">
-                    <Quote size={28} className="text-[#269B50]" />
+                    <Quote size={28} className="text-[#258BC7]" />
 
                     <span className="text-xs font-semibold text-[#192B23]/30">
                       {String(index + 1).padStart(2, "0")} / 05
@@ -161,17 +160,15 @@ export default function Testimonials() {
                     </p>
                   </div>
                 </div>
-
               </article>
             );
           })}
 
-          {/* Side navigation */}
           <button
             type="button"
             onClick={previous}
             aria-label="Previous testimonial"
-            className="absolute left-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#269B50]/25 bg-white text-[#192B23] shadow-md transition hover:bg-[#269B50] hover:text-white sm:left-2 sm:h-12 sm:w-12"
+            className="absolute left-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#258BC7]/25 bg-white text-[#192B23] shadow-md transition hover:bg-[#258BC7] hover:text-white sm:left-2 sm:h-12 sm:w-12"
           >
             <ArrowLeft size={19} />
           </button>
@@ -180,13 +177,11 @@ export default function Testimonials() {
             type="button"
             onClick={next}
             aria-label="Next testimonial"
-            className="absolute right-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#269B50]/25 bg-white text-[#192B23] shadow-md transition hover:bg-[#269B50] hover:text-white sm:right-2 sm:h-12 sm:w-12"
+            className="absolute right-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#258BC7]/25 bg-white text-[#192B23] shadow-md transition hover:bg-[#258BC7] hover:text-white sm:right-2 sm:h-12 sm:w-12"
           >
             <ArrowRight size={19} />
           </button>
-
         </div>
-
       </div>
 
       <style>{`
@@ -213,7 +208,6 @@ export default function Testimonials() {
           }
         }
       `}</style>
-
     </section>
   );
 }
