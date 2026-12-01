@@ -120,6 +120,16 @@ export default function AboutSection() {
 
             {/* Image */}
             <div className="group relative min-h-[300px] overflow-hidden rounded-[28px] bg-[#192B23] shadow-lg">
+
+              {/* Unsplash Image */}
+              <img
+                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85"
+                alt="Business professionals collaborating in a modern office"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+
+              {/* Dark Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#192B23]/95 via-[#192B23]/20 to-transparent" />
 
               <div className="absolute left-7 top-7 flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md">
