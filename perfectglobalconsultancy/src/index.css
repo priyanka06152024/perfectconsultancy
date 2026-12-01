@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+/* Hide Scrollbar - Keep Scrolling Functional */
+
+.service-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.service-scroll::-webkit-scrollbar {
+  display: none;
+}

@@ -1,5 +1,4 @@
 
-import React from "react";
 import {
   ArrowUpRight,
   ShieldCheck,
@@ -59,12 +58,6 @@ export default function WhyChooseUs() {
 
           {/* Image panel */}
           <div className="group relative min-h-[420px] overflow-hidden rounded-[8px] bg-[#192B23] lg:col-span-7">
-            <img
-              src=""
-              alt="Modern professional business workspace"
-              className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-1000 group-hover:scale-105"
-            />
-
             <div className="absolute inset-0 bg-gradient-to-t from-[#14271D]/95 via-transparent to-black/10" />
 
             <div className="absolute left-8 top-8">
@@ -103,7 +96,7 @@ export default function WhyChooseUs() {
             </div>
 
             <a
-              href="/contact-us"
+              href="#contact"
               className="flex items-center justify-between border-t border-[#192B23]/15 pt-6 text-sm font-semibold text-[#269B50] transition-colors hover:text-[#192B23]"
             >
               Get to know us
