@@ -1,9 +1,8 @@
-import React from "react";
-import { ArrowUpRight, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { ArrowUpRight, Phone, MapPin, Clock } from "lucide-react";
 
 export default function ContactSection() {
   return (
-    <section className="bg-[#F6FAF7] py-24 px-5 md:px-12">
+    <section id="contact" className="bg-[#F6FAF7] py-24 px-5 md:px-12">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-3 mb-12">
@@ -200,6 +199,8 @@ export default function ContactSection() {
 
           <a
             href="https://wa.me/919717202879"
+            target="_blank"
+            rel="noopener noreferrer"
             className="shrink-0 bg-[#269B50] text-white
             px-7 py-4 rounded-full flex items-center gap-3
             font-semibold hover:bg-white hover:text-[#192B23]
