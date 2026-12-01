@@ -20,10 +20,10 @@ const services = [
 ];
 
 const quickLinks = [
-  ["Home", "/"],
-  ["About Us", "/about-us"],
-  ["Our Services", "/services"],
-  ["Contact Us", "/contact-us"],
+  ["Home", "#top"],
+  ["About Us", "#about"],
+  ["Our Services", "#services"],
+  ["Contact Us", "#contact"],
 ];
 
 const Footer = () => {
@@ -55,7 +55,7 @@ const Footer = () => {
           <a
             href="https://wa.me/919717202879"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="group flex w-fit items-center gap-3 rounded-full bg-[#269B50] px-7 py-4 text-sm font-semibold transition hover:bg-[#31B861]"
           >
             <MessageCircle size={18} />
@@ -72,7 +72,7 @@ const Footer = () => {
 
           {/* Brand */}
           <div>
-            <a href="/" className="text-2xl font-bold tracking-tight">
+            <a href="#top" className="text-2xl font-bold tracking-tight">
               PERFECT<span className="text-[#72D58D]">.</span>
             </a>
 
@@ -85,7 +85,7 @@ const Footer = () => {
             <a
               href="https://www.perfectconsultancy.co/about-us"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#72D58D] transition hover:text-white"
             >
               Discover our company <ArrowUpRight size={15} />
@@ -100,7 +100,7 @@ const Footer = () => {
               {services.map((service) => (
                 <li key={service}>
                   <a
-                    href="/services"
+                    href="#services"
                     className="text-sm text-white/55 transition hover:text-[#72D58D]"
                   >
                     {service}
@@ -149,7 +149,7 @@ const Footer = () => {
               <a
                 href="https://www.google.com/maps/search/?api=1&query=B-4+First+Floor+Prahlad+Market+Karol+Bagh+New+Delhi+110005"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-start gap-3 transition hover:text-[#72D58D]"
               >
                 <MapPin size={18} className="mt-1 shrink-0 text-[#72D58D]" />
@@ -188,7 +188,7 @@ const Footer = () => {
               <a
                 href="https://wa.me/919717202879"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 transition hover:text-[#72D58D]"
               >
                 <MessageCircle size={17} className="shrink-0 text-[#72D58D]" />
@@ -217,7 +217,7 @@ const Footer = () => {
             <a
               href="https://www.perfectconsultancy.co/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="transition hover:text-white"
             >
               Perfect Consultancy
@@ -226,7 +226,7 @@ const Footer = () => {
             <a
               href="https://www.pgcagency.in/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="transition hover:text-white"
             >
               PGC Agency
