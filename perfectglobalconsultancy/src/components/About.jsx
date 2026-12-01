@@ -1,14 +1,10 @@
 
-import React from "react";
 import {
   ArrowUpRight,
   ShieldCheck,
   MonitorSmartphone,
   Building2,
   FileCheck2,
-  CheckCircle2,
-  Globe2,
-  ArrowRight,
 } from "lucide-react";
 
 const services = [
@@ -124,13 +120,6 @@ export default function AboutSection() {
 
             {/* Image */}
             <div className="group relative min-h-[300px] overflow-hidden rounded-[28px] bg-[#192B23] shadow-lg">
-              <img
-                src=""
-                alt="Modern business consultancy workspace"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-1000 ease-out group-hover:scale-110"
-              />
-
               <div className="absolute inset-0 bg-gradient-to-t from-[#192B23]/95 via-[#192B23]/20 to-transparent" />
 
               <div className="absolute left-7 top-7 flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md">
@@ -223,7 +212,7 @@ export default function AboutSection() {
             </div>
 
             <a
-              href="/contact-us"
+              href="#contact"
               className="group/btn inline-flex shrink-0 items-center gap-3 rounded-xl bg-[#269B50] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-[#269B50]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#208442] hover:shadow-xl"
             >
               Talk to Our Team
