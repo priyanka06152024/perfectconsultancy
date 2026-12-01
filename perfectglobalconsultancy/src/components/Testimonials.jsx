@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Quote, Star } from "lucide-react";
 
 const testimonials = [
@@ -50,12 +50,17 @@ export default function Testimonials() {
 
   useEffect(() => {
     if (paused) return;
-    const timer = setInterval(next, 4500);
+    const timer = setInterval(() => {
+      setActive((v) => (v + 1) % testimonials.length);
+    }, 4500);
     return () => clearInterval(timer);
   }, [paused]);
 
   return (
-    <section className="overflow-hidden bg-[#F6FAF7] py-16 lg:py-20">
+    <section
+      aria-label="Client testimonials"
+      className="overflow-hidden bg-[#F6FAF7] py-16 lg:py-20"
+    >
 
       <div className="mx-auto max-w-6xl px-5">
 
@@ -89,7 +94,17 @@ export default function Testimonials() {
             return (
               <article
                 key={item.name}
+                role="button"
+                tabIndex={0}
+                aria-current={isCenter ? "true" : undefined}
+                aria-label={`Testimonial ${index + 1} of ${testimonials.length}: ${item.name}`}
                 onClick={() => setActive(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActive(index);
+                  }
+                }}
                 className="testimonial-card absolute left-1/2 top-1/2 flex cursor-pointer flex-col justify-between rounded-2xl border border-[#192B23]/10 bg-white p-6 shadow-[0_15px_45px_rgba(25,43,35,0.10)] sm:p-8"
                 style={{
                   zIndex: 10 - distance,
@@ -153,6 +168,7 @@ export default function Testimonials() {
 
           {/* Side navigation */}
           <button
+            type="button"
             onClick={previous}
             aria-label="Previous testimonial"
             className="absolute left-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#269B50]/25 bg-white text-[#192B23] shadow-md transition hover:bg-[#269B50] hover:text-white sm:left-2 sm:h-12 sm:w-12"
@@ -161,6 +177,7 @@ export default function Testimonials() {
           </button>
 
           <button
+            type="button"
             onClick={next}
             aria-label="Next testimonial"
             className="absolute right-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#269B50]/25 bg-white text-[#192B23] shadow-md transition hover:bg-[#269B50] hover:text-white sm:right-2 sm:h-12 sm:w-12"
