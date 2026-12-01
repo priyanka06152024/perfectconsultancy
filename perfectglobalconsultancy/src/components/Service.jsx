@@ -17,7 +17,6 @@ import {
   Monitor,
   Sparkles,
   Landmark,
-  ClipboardCheck,
 } from "lucide-react";
 
 const groups = [
@@ -63,9 +62,7 @@ export default function ServicesSection() {
   const [active, setActive] = useState("all");
 
   const visibleGroups =
-    active === "all"
-      ? groups
-      : groups.filter((g) => g.label === active);
+    active === "all" ? groups : groups.filter((g) => g.label === active);
 
   return (
     <section
@@ -79,9 +76,7 @@ export default function ServicesSection() {
 
         {/* Heading */}
         <div className="text-center">
-
           <div className="mb-5 flex items-center justify-center gap-3">
-
             <span className="h-[2px] w-8 bg-[#269B50]" />
 
             <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#269B50]">
@@ -89,38 +84,26 @@ export default function ServicesSection() {
             </span>
 
             <span className="h-[2px] w-8 bg-[#269B50]" />
-
           </div>
 
           <h2 className="text-4xl font-bold tracking-tight text-[#192B23] sm:text-5xl">
             Services That Move
-            <span className="text-[#269B50]">
-              {" "}You Forward.
-            </span>
+            <span className="text-[#269B50]"> You Forward.</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#192B23]/55">
-            From business registrations to digital solutions,
-            find everything your business needs in one place.
+            From business registrations to digital solutions, find everything
+            your business needs in one place.
           </p>
-
         </div>
 
         {/* Filter Buttons */}
         <div className="mt-10 flex flex-wrap justify-center gap-2">
-
           {[
             ["all", "All Services"],
-            [
-              "BUSINESS LICENSING & COMPLIANCE",
-              "Licenses & Registrations",
-            ],
-            [
-              "DIGITAL & WEB SERVICES",
-              "Digital & Web",
-            ],
+            ["BUSINESS LICENSING & COMPLIANCE", "Licenses & Registrations"],
+            ["DIGITAL & WEB SERVICES", "Digital & Web"],
           ].map(([id, label]) => (
-
             <button
               key={id}
               onClick={() => setActive(id)}
@@ -132,23 +115,17 @@ export default function ServicesSection() {
             >
               {label}
             </button>
-
           ))}
-
         </div>
 
         {/* Service Groups */}
         <div className="mt-14 space-y-14">
-
           {visibleGroups.map((group) => (
-
             <div key={group.label}>
 
               {/* Group Heading */}
               <div className="mb-6 flex items-end justify-between gap-4">
-
                 <div>
-
                   <span
                     className="text-[10px] font-bold tracking-[0.2em]"
                     style={{ color: group.color }}
@@ -163,25 +140,26 @@ export default function ServicesSection() {
                   <p className="mt-1 text-xs text-[#192B23]/50">
                     {group.subtitle}
                   </p>
-
                 </div>
 
                 <span className="hidden rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#192B23]/50 sm:block">
                   {String(group.items.length).padStart(2, "0")} Services
                 </span>
-
               </div>
 
               {/* Service Cards */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-
                 {group.items.map(([name, Icon], index) => (
-
                   <a
                     href="/contact-us"
                     key={name}
-                    className="group relative flex min-h-[145px] flex-col justify-between overflow-hidden rounded-2xl border border-[#192B23]/[0.06] bg-white p-4 shadow-[0_4px_20px_rgba(25,43,35,0.025)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#269B50]/30 hover:shadow-[0_14px_30px_rgba(38,155,80,0.10)] sm:min-h-[155px] sm:p-5"
+                    className="group relative flex min-h-[145px] flex-col justify-between overflow-hidden rounded-2xl border border-[#192B23]/[0.06] bg-white p-4 shadow-[0_4px_20px_rgba(25,43,35,0.025)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--service-color)]/40 hover:shadow-[0_14px_30px_var(--service-shadow)] sm:min-h-[155px] sm:p-5"
                     style={{
+                      "--service-color": group.color,
+                      "--service-shadow":
+                        group.color === "#258BC7"
+                          ? "rgba(37,139,199,0.12)"
+                          : "rgba(38,155,80,0.10)",
                       animation: `tileIn .45s ease-out ${index * 35}ms both`,
                     }}
                   >
@@ -196,7 +174,6 @@ export default function ServicesSection() {
 
                     {/* Icon & Arrow */}
                     <div className="relative flex items-start justify-between">
-
                       <div
                         className="flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-[-6deg]"
                         style={{
@@ -209,15 +186,13 @@ export default function ServicesSection() {
 
                       <ArrowUpRight
                         size={17}
-                        className="text-[#192B23]/20 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#269B50]"
+                        className="text-[#192B23]/20 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[var(--service-color)]"
                       />
-
                     </div>
 
                     {/* Service Name */}
                     <div className="relative mt-5">
-
-                      <h4 className="text-[12px] font-bold leading-5 text-[#192B23] transition-colors group-hover:text-[#269B50] sm:text-sm">
+                      <h4 className="text-[12px] font-bold leading-5 text-[#192B23] transition-colors group-hover:text-[var(--service-color)] sm:text-sm">
                         {name}
                       </h4>
 
@@ -227,21 +202,14 @@ export default function ServicesSection() {
                           backgroundColor: group.color,
                         }}
                       />
-
                     </div>
 
                   </a>
-
                 ))}
-
               </div>
-
             </div>
-
           ))}
-
         </div>
-
       </div>
 
       {/* Animations */}
@@ -265,7 +233,6 @@ export default function ServicesSection() {
           }
         }
       `}</style>
-
     </section>
   );
 }
