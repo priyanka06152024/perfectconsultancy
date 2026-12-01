@@ -1,13 +1,22 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "../assets/logo7.webp";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
   const navLinks = [
-    ["Home", "#"],
+    ["Home", "#top"],
     ["About Us", "#about"],
     ["Services", "#services"],
     ["Contact", "#contact"],
@@ -15,10 +24,13 @@ export default function Header() {
 
   return (
     <header className="relative z-50 w-full bg-white">
-      <nav className="relative mx-auto flex h-24 max-w-[1320px] items-center justify-between px-6 lg:px-12">
+      <nav
+        aria-label="Primary navigation"
+        className="relative mx-auto flex h-24 max-w-[1320px] items-center justify-between px-6 lg:px-12"
+      >
 
         {/* Logo and Company Name */}
-        <a href="/" className="flex items-center gap-3">
+        <a href="#top" className="flex items-center gap-3">
           <img
             src={logo}
             alt="Perfect Consultancy Logo"
@@ -58,6 +70,7 @@ export default function Header() {
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           className="rounded-lg p-2 text-gray-800 md:hidden"
           aria-label="Toggle navigation"
