@@ -51,20 +51,6 @@ const Footer = () => {
               help you handle the paperwork while you focus on your business.
             </p>
           </div>
-
-          <a
-            href="https://wa.me/919717202879"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex w-fit items-center gap-3 rounded-full bg-[#269B50] px-7 py-4 text-sm font-semibold transition hover:bg-[#31B861]"
-          >
-            <MessageCircle size={18} />
-            Get in Touch
-            <ArrowUpRight
-              size={17}
-              className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-            />
-          </a>
         </div>
 
         {/* Footer content */}
